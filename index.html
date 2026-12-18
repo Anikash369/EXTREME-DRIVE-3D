@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#1a1a2e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="EXTREME DRIVE 3D">
+  <title>EXTREME DRIVE 3D</title>
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Touch control optimization -->
+  <style>
+    /* Prevent double-tap zoom and scrolling on mobile */
+    html, body {
+      touch-action: none;
+      overscroll-behavior: none;
+    }
+    /* Hide scrollbars but keep scroll functionality */
+    ::-webkit-scrollbar {
+      width: 0;
+      height: 0;
+    }
+  </style>
+
+  <!-- Babylon.js - Core 3D engine (local vendor) -->
+  <script src="vendor/babylonjs/babylon.js"></script>
+
+  <!-- Game configuration -->
+  <script src="config.js"></script>
+
+  <!-- Core systems -->
+  <script src="js/engine.js"></script>
+  <script src="js/save.js"></script>
+  <script src="js/achievements.js"></script>
+
+  <!-- Game systems -->
+  <script src="js/audio.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/vehicle.js"></script>
+  <script src="js/vehicleModels.js"></script>
+  <script src="js/world.js"></script>
+  <script src="js/traffic.js"></script>
+  <script src="js/camera.js"></script>
+  <script src="js/controls.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/graphics.js"></script>
+  <!-- Phase 25: Performance optimization -->
+  <script src="js/objectPool.js"></script>
+  <script src="js/memoryManager.js"></script>
+  <script src="js/lodSystem.js"></script>
+  <script src="js/economy.js"></script>
+  <script src="js/progression.js"></script>
+  <script src="js/missions.js"></script>
+  <script src="js/upgrades.js"></script>
+  <script src="js/garage.js"></script>
+  <script src="js/career.js"></script>
+  <script src="js/ui.js"></script>
+
+  <!-- Game bootstrap and main loop -->
+  <script src="js/effects.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/gameModes.js"></script>
+  <script src="js/raceSystem.js"></script>
+  <script src="js/missions23.js"></script>
+  <script src="js/missions23ui.js"></script>
+  <script src="js/main.js"></script>
+
+  <!-- CSS Styles -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/hud.css">
+  <link rel="stylesheet" href="css/garage.css">
+  <link rel="stylesheet" href="css/settings.css">
+  <link rel="stylesheet" href="css/career.css">
+  <link rel="stylesheet" href="css/controls.css">
+<link rel="stylesheet" href="css/missions23.css">
+
+</head>
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loading-screen">
+    <div class="loading-content">
+      <div class="logo">EXTREME DRIVE 3D</div>
+      <div class="loading-bar">
+        <div class="loading-progress" id="loading-progress" style="width: 0%"></div>
+      </div>
+      <div class="loading-text" id="loading-text">Initializing...</div>
+    </div>
+  </div>
+
+  <!-- Main Menu Screen -->
+  <div id="screen-main-menu" class="screen active">
+    <div class="menu-background"></div>
+    <div class="menu-container">
+      <h1 class="game-title">EXTREME DRIVE 3D</h1>
+      <div class="menu-buttons">
+        <button class="menu-btn" onclick="UI.navigate('play')">PLAY</button>
+        <button class="menu-btn" onclick="UI.navigate('career')">CAREER</button>
+        <button class="menu-btn" onclick="UI.navigate('garage')">GARAGE</button>
+        <button class="menu-btn" onclick="UI.navigate('missions')">MISSIONS</button>
+        <button class="menu-btn" onclick="UI.navigate('settings')">SETTINGS</button>
+      </div>
+      <div class="menu-footer">
+        <div>Version 1.0.0</div>
+        <div>Offline-First Build</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Play Mode Selection -->
+  <div id="screen-play" class="screen">
+    <div class="menu-background"></div>
+    <div class="menu-container">
+      <h2>PLAY MODE</h2>
+      <div class="menu-buttons">
+        <button class="menu-btn" onclick="startRace('quick-race')">QUICK RACE</button>
+        <button class="menu-btn" onclick="startRace('career')">CAREER</button>
+        <button class="menu-btn" onclick="startRace('time-trial')">TIME TRIAL</button>
+        <button class="menu-btn" onclick="startRace('free-drive')">FREE DRIVE</button>
+        <button class="menu-btn secondary" onclick="UI.navigate('main-menu')">BACK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Career Screen -->
+  <div id="screen-career" class="screen">
+    <div class="menu-background"></div>
+    <div class="menu-container">
+      <h2>CAREER</h2>
+      <div id="career-content">
+        <div class="career-stats">
+          <div class="stat-item">
+            <div class="stat-label">Level</div>
+            <div class="stat-value" id="career-level">1</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">XP</div>
+            <div class="stat-value" id="career-xp">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">TECHIE</div>
+            <div class="stat-value" id="career-coins">1000</div>
+          </div>
+        </div>
+        <div class="career-progress">
+          <div class="progress-bar-container">
+            <div class="progress-bar" id="career-progress-bar" style="width: 0%"></div>
+          </div>
+          <div class="progress-text" id="career-progress-text">0 / 100 XP</div>
+        </div>
+        <div class="career-unlocks">
+          <h3>Unlocked Vehicles</h3>
+          <div id="career-unlocks-list">Falcon GT</div>
+        </div>
+        <div id="career-stats"></div>
+        <div id="career-achievements"></div>
+        <button class="menu-btn secondary" onclick="UI.navigate('main-menu')">BACK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Garage Screen -->
+  <div id="screen-garage" class="screen">
+    <div class="menu-background"></div>
+    <div class="menu-container">
+      <h2>GARAGE</h2>
+      <div id="garage-content">
+        <div class="garage-car-list" id="garage-car-list">
+          <!-- Vehicle cards populated by garage.js -->
+        </div>
+        <div class="garage-stats" id="garage-stats">
+          <!-- Vehicle statistics populated by garage.js -->
+        </div>
+        <button class="menu-btn secondary" onclick="UI.navigate('main-menu')">BACK</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Missions Screen -->
+  <div id="screen-missions" class="screen">
+    <div class="menu-background"></div>
+    <div class="menu-container">
+      <h2>MISSIONS & CHALLENGES</h2>
+      <div class="mission-tabs">
+        <button class="mission-tab active" data-category="daily" onclick="Missions23UI.showCategory('daily')">DAILY</button>
+        <button class="mission-tab" data-category="weekly" onclick="Missions23UI.showCategory('weekly')">WEEKLY</button>
+        <button class="mission-tab" data-category="career" onclick="Missions23UI.showCategory('career')">CAREER</button>
+        <button class="mission-tab" data-category="challenge" onclick="Missions23UI.showCategory('challenge')">CHALLENGES</button>
+        <button class="mission-tab" data-category="timetrial" onclick="Missions23UI.showCategory('timetrial')">TIME TRIALS</button>
+        <button class="mission-tab" data-category="event" onclick="Missions23UI.showCategory('event')">EVENTS</button>
+      </div>
+      <div class="missions-content">
+        <div id="missions-daily" class="mission-category active"></div>
+        <div id="missions-weekly" class="mission-category"></div>
+        <div id="missions-career" class="mission-category"></div>
+        <div id="missions-challenge" class="mission-category"></div>
+        <div id="missions-timetrial" class="mission-category"></div>
+        <div id="missions-event" class="mission-category"></div>
+      </div>
+      <button class="menu-btn secondary" onclick="UI.navigate('main-menu')">BACK</button>
+    </div>
+  </div>
+
+  <!-- Settings Screen -->
+  <div id="screen-settings" class="screen">
+    <div class="menu-background"></div>
+    <div class="menu-container">
+      <h2>SETTINGS</h2>
+      <div class="settings-group">
+        <h3>Graphics</h3>
+        <div class="setting-option">
+          <label>Quality</label>
+          <select id="setting-graphics" onchange="UI.updateSetting('graphics', this.value)">
+            <option value="low">Low</option>
+            <option value="medium">Medium</option>
+            <option value="high">High</option>
+            <option value="ultra">Ultra</option>
+          </select>
+        </div>
+      </div>
+      <div class="settings-group">
+        <h3>Audio</h3>
+        <div class="setting-option">
+          <label>Master Volume</label>
+          <input type="range" id="setting-audio-master" min="0" max="1" step="0.1" value="1" onchange="UI.updateSetting('audio.master', this.value)">
+        </div>
+        <div class="setting-option">
+          <label>Engine Volume</label>
+          <input type="range" id="setting-audio-engine" min="0" max="1" step="0.1" value="0.8" onchange="UI.updateSetting('audio.engine', this.value)">
+        </div>
+        <div class="setting-option">
+          <label>SFX Volume</label>
+          <input type="range" id="setting-audio-sfx" min="0" max="1" step="0.1" value="0.8" onchange="UI.updateSetting('audio.sfx', this.value)">
+        </div>
+        <div class="setting-option">
+          <label>Music Volume</label>
+          <input type="range" id="setting-audio-music" min="0" max="1" step="0.1" value="0.5" onchange="UI.updateSetting('audio.music', this.value)">
+        </div>
+      </div>
+      <div class="settings-group">
+        <h3>Controls</h3>
+        <div class="setting-option">
+          <label>Tilt Steering</label>
+          <input type="checkbox" id="setting-controls-tilt" onchange="UI.updateSetting('controls.tilt', this.checked)">
+        </div>
+        <div class="setting-option">
+          <label>Button Size</label>
+          <input type="range" id="setting-controls-size" min="0.5" max="1.5" step="0.1" value="1" onchange="UI.updateSetting('controls.buttonSize', this.value)">
+        </div>
+      </div>
+      <button class="menu-btn secondary" onclick="UI.navigate('main-menu')">BACK</button>
+    </div>
+  </div>
+
+  <!-- In-Game HUD -->
+  <div id="hud" style="display: none;">
+    <div class="hud-speedometer">
+      <div class="speed-value" id="hud-speed">0</div>
+      <div class="speed-unit">KM/H</div>
+    </div>
+    <div class="hud-gear" id="hud-gear">N</div>
+    <div class="hud-nitro">
+      <div class="nitro-bar-container">
+        <div class="nitro-bar" id="hud-nitro-bar" style="width: 100%"></div>
+      </div>
+      <div class="nitro-label">NITRO</div>
+    </div>
+    <div class="hud-position" id="hud-position">1st</div>
+    <div class="hud-lap" id="hud-lap">LAP 1/3</div>
+    <div class="hud-timer" id="hud-timer">0:00.00</div>
+    <div class="hud-minimap" id="hud-minimap"></div>
+    <div class="hud-pause" onclick="UI.pauseGame()">||</div>
+  </div>
+
+  <!-- Pause Menu -->
+  <div id="pause-menu" style="display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.8); padding: 30px; border-radius: 10px; text-align: center; pointer-events: auto; z-index: 200;">
+    <h2>PAUSED</h2>
+    <button class="menu-btn" onclick="UI.resumeGame()" style="margin: 10px;">RESUME</button>
+    <button class="menu-btn secondary" onclick="UI.restartRace()" style="margin: 10px;">RESTART</button>
+    <button class="menu-btn secondary" onclick="UI.navigate('main-menu'); UI.exitGame()" style="margin: 10px;">QUIT TO MENU</button>
+  </div>
+
+  <!-- Race Results -->
+  <div id="race-results" style="display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(26, 26, 46, 0.95); padding: 40px; border-radius: 15px; text-align: center; pointer-events: auto; z-index: 300; color: white;">
+    <h2 id="results-title">RACE COMPLETE</h2>
+    <div id="results-position" style="font-size: 48px; margin: 20px 0;">1st</div>
+    <div id="results-time" style="font-size: 24px; margin-bottom: 10px;">Time: 0:00.00</div>
+    <div id="results-best-lap" style="font-size: 18px; margin-bottom: 20px; color: #00d2ff; display: none;">Best Lap: 0:00.00</div>
+    <div id="results-reward" style="font-size: 24px; margin-bottom: 30px;">Reward: 0 TECHIE</div>
+    <div class="results-buttons">
+      <button class="menu-btn" onclick="UI.nextRace()" style="margin: 10px;">CONTINUE</button>
+      <button class="menu-btn secondary" onclick="UI.restartRace()" style="margin: 10px;">RETRY</button>
+      <button class="menu-btn secondary" onclick="UI.navigate('main-menu'); UI.exitGame()" style="margin: 10px;">MAIN MENU</button>
+    </div>
+  </div>
+
+  <!-- Notification Container -->
+  <div id="notification-container" style="position: fixed; top: 20px; right: 20px; z-index: 1000; pointer-events: none;"></div>
+
+  <script>
+    // Initialize the game when the DOM is ready
+    document.addEventListener('DOMContentLoaded', function() {
+      // Hide loading screen after a brief moment
+      setTimeout(() => {
+        const loadingScreen = document.getElementById('loading-screen');
+        if (loadingScreen) {
+          loadingScreen.style.opacity = '0';
+          setTimeout(() => {
+            loadingScreen.style.display = 'none';
+          }, 500);
+        }
+
+        // Initialize the main game
+        if (typeof Main !== 'undefined') {
+          Main.init();
+        }
+      }, 1500);
+    });
+  </script>
+
+</body>
+</html>
