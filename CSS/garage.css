@@ -1,0 +1,110 @@
+/* ============================================================================
+   EXTREME DRIVE 3D - GARAGE STYLES
+   Garage showroom and upgrade center styling
+   ============================================================================ */
+
+/* Garage-specific overrides beyond menu.css */
+
+/* Vehicle color preview swatch on garage cards */
+.car-color-swatch {
+  width: 60px;
+  height: 30px;
+  margin: 0 auto 10px;
+  border-radius: 4px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+/* Car selection preview area */
+.garage-preview {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.garage-preview-placeholder {
+  width: 300px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  margin: 0 auto 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #7f8c8d;
+  font-size: 16px;
+}
+
+/* Upgrade buttons layout */
+.garage-upgrades {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.upgrade-btn {
+  padding: 15px;
+  font-size: 14px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.upgrade-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(0, 210, 255, 0.4);
+}
+
+.upgrade-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.upgrade-cost {
+  font-size: 12px;
+  color: #f1c40f;
+  margin-top: 5px;
+  display: block;
+}
+
+/* Paint color selector */
+.garage-color-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.paint-swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.paint-swatch:hover {
+  transform: scale(1.1);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+.paint-swatch.active {
+  border-color: #00d2ff;
+  box-shadow: 0 0 15px rgba(0, 210, 255, 0.6);
+  transform: scale(1.2);
+}
+
+/* Customization sections */
+.garage-custom-section,
+.garage-spoiler-section {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 15px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}

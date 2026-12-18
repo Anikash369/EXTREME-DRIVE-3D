@@ -1,0 +1,14 @@
+/* ============================================================================
+   EXTREME DRIVE 3D - SETTINGS STYLES
+   Graphics, audio, and controls settings screen styling
+   ============================================================================ */
+
+/* Settings-specific additions beyond menu.css */
+.settings-group {
+  max-width: 600px;
+  margin: 0 auto 25px;
+}
+
+.setting-option select {
+  max-width: 200px;
+}

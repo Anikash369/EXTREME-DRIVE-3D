@@ -1,0 +1,43 @@
+/* ============================================================================
+   EXTREME DRIVE 3D - CONTROLS CSS
+   Touch control customization screen styling
+   ============================================================================ */
+
+/* Controls-specific additions beyond menu.css */
+.touch-control-preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  max-width: 600px;
+  margin: 0 auto 30px;
+}
+
+.control-zone {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.control-zone h4 {
+  font-size: 14px;
+  color: #ecf0f1;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.control-btn-preview {
+  width: 80px;
+  height: 80px;
+  background: rgba(0, 210, 255, 0.2);
+  border: 2px solid rgba(0, 210, 255, 0.4);
+  border-radius: 50%;
+  margin: 10px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #00d2ff;
+}

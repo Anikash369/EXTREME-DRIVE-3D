@@ -1,0 +1,171 @@
+/* ============================================================================
+   EXTREME DRIVE 3D - HUD STYLES
+   In-game heads-up display: speedometer, gear, nitro, position, lap, timer, minimap
+   ============================================================================ */
+
+/* Speedometer - bottom left */
+.hud-speedometer {
+  position: absolute;
+  bottom: 30px;
+  left: 30px;
+  text-align: left;
+  z-index: 160;
+}
+
+.speed-value {
+  font-size: 56px;
+  font-weight: 900;
+  color: #00d2ff;
+  line-height: 1;
+  text-shadow: 0 0 20px rgba(0, 210, 255, 0.5);
+}
+
+.speed-unit {
+  font-size: 16px;
+  color: #95a5a6;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+/* Gear indicator - bottom left, under speedometer */
+.hud-gear {
+  position: absolute;
+  bottom: 20px;
+  left: 140px;
+  font-size: 48px;
+  font-weight: 800;
+  color: rgba(255, 255, 255, 0.3);
+  text-transform: uppercase;
+}
+
+/* Nitro meter - bottom center-left */
+.hud-nitro {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  z-index: 160;
+}
+
+.nitro-bar-container {
+  width: 200px;
+  height: 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin-bottom: 5px;
+}
+
+.nitro-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #e74c3c, #f39c12);
+  width: 100%;
+  transition: width 0.1s linear;
+  box-shadow: 0 0 15px rgba(231, 76, 60, 0.6);
+}
+
+.nitro-bar.low {
+  background: linear-gradient(90deg, #e74c3c, #e74c3c);
+  box-shadow: 0 0 25px rgba(231, 76, 60, 0.8);
+}
+
+.nitro-label {
+  font-size: 12px;
+  color: #bdc3c7;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Race position - bottom right */
+.hud-position {
+  position: absolute;
+  bottom: 30px;
+  right: 30px;
+  font-size: 36px;
+  font-weight: 800;
+  color: #ffffff;
+  text-align: right;
+  text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+}
+
+/* Lap counter - above position */
+.hud-lap {
+  position: absolute;
+  bottom: 80px;
+  right: 30px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #95a5a6;
+  text-align: right;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Timer - above lap */
+.hud-timer {
+  position: absolute;
+  bottom: 110px;
+  right: 30px;
+  font-size: 24px;
+  font-weight: 700;
+  color: #00d2ff;
+  text-align: right;
+  text-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+}
+
+/* Minimap - top right */
+.hud-minimap {
+  position: absolute;
+  top: 30px;
+  right: 30px;
+  width: 160px;
+  height: 160px;
+  background: rgba(0, 0, 0, 0.6);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+.hud-minimap::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  background: #e74c3c;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px #e74c3c;
+}
+
+/* Pause button - top left */
+.hud-pause {
+  position: absolute;
+  top: 25px;
+  left: 25px;
+  width: 50px;
+  height: 50px;
+  background: rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  color: #ffffff;
+  font-size: 24px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  backdrop-filter: blur(5px);
+}
+
+.hud-pause:hover {
+  background: rgba(0, 0, 0, 0.8);
+  border-color: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}

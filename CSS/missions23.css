@@ -1,0 +1,1031 @@
+/* ============================================================================
+   EXTREME DRIVE 3D - MISSIONS 23 CSS
+   Missions & Challenges Dashboard
+   ============================================================================ */
+
+/* Mission Tabs */
+.mission-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mission-tab {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.mission-tab:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mission-tab.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+  border-color: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+}
+
+.missions-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mission-category {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mission-category.active {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.no-missions {
+  text-align: center;
+  padding: 40px 20px;
+  color: var(--text-dim);
+  font-size: 14px;
+}
+
+/* Mission Cards */
+.mission-card {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.2s ease;
+  animation: slideUp 0.3s ease;
+}
+
+.mission-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 20px rgba(0, 210, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.mission-card.completed {
+  border-color: rgba(77, 255, 136, 0.5);
+  background: rgba(77, 255, 136, 0.05);
+}
+
+.mission-card.claimed {
+  opacity: 0.7;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mission-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.mission-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.mission-title-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.mission-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0 0 4px 0;
+}
+
+.mission-desc {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.mission-status {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.mission-status.active {
+  background: rgba(255, 204, 0, 0.2);
+  color: #ffcc00;
+}
+
+.mission-status.completed {
+  background: rgba(77, 255, 136, 0.2);
+  color: #4dff88;
+}
+
+.mission-status.claimed {
+  background: rgba(255, 204, 0, 0.3);
+  color: #ffcc00;
+}
+
+/* Progress Bar */
+.mission-progress {
+  margin: 12px 0;
+}
+
+.progress-bar-container {
+  height: 8px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-align: right;
+  font-weight: 600;
+}
+
+/* Mission Rewards */
+.mission-rewards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.reward-xp {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+  color: var(--bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.reward-coins {
+  background: linear-gradient(135deg, var(--gold), #f1c40f);
+  color: var(--bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.reward-unlock {
+  background: linear-gradient(135deg, var(--gold), #f1c40f);
+  color: var(--bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Mission Actions */
+.mission-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.btn-claim {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+  color: var(--bg);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-claim:hover {
+  box-shadow: 0 4px 20px rgba(0, 210, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-claim:active {
+  transform: translateY(0);
+}
+
+.btn-view {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-view:hover {
+  border-color: var(--accent);
+  background: rgba(255,255,255,0.1);
+}
+
+.claimed-badge {
+  background: linear-gradient(135deg, #4dff88, #45e07b);
+  color: var(--bg);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Mission Tabs */
+.mission-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mission-tab {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.mission-tab:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mission-tab.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+  border-color: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+}
+
+.missions-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mission-category {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mission-category.active {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Progress Bar Styling */
+.progress-bar-container {
+  height: 10px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-align: right;
+  font-weight: 600;
+}
+
+/* Mission Rewards */
+.mission-rewards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.reward-xp {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+  color: var(--bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.reward-coins {
+  background: linear-gradient(135deg, var(--gold), #f1c40f);
+  color: var(--bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.reward-unlock {
+  background: linear-gradient(135deg, var(--gold), #f1c40f);
+  color: var(--bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Mission Actions */
+.mission-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.btn-claim {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+  color: var(--bg);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-claim:hover {
+  box-shadow: 0 4px 20px rgba(0, 210, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-claim:active {
+  transform: translateY(0);
+}
+
+.btn-view {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-view:hover {
+  border-color: var(--accent);
+  background: rgba(255,255,255,0.1);
+}
+
+.claimed-badge {
+  background: linear-gradient(135deg, #4dff88, #45e07b);
+  color: var(--bg);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Tabs */
+.mission-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mission-tab {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.mission-tab:hover {
+  background: rgba(255,255,255,0.1);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mission-tab.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+  border-color: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+}
+
+/* Mission Category */
+.missions-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mission-category {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mission-category.active {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mission Card */
+.mission-card {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.2s ease;
+  animation: slideUp 0.3s ease;
+}
+
+.mission-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 20px rgba(0, 210, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.mission-card.completed {
+  border-color: rgba(77, 255, 136, 0.5);
+  background: rgba(77, 255, 136, 0.05);
+}
+
+.mission-card.claimed {
+  opacity: 0.7;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mission-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.mission-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.mission-title-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.mission-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0 0 4px 0;
+}
+
+.mission-desc {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.mission-status {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.mission-status.active {
+  background: rgba(255, 204, 0, 0.2);
+  color: #ffcc00;
+}
+
+.mission-status.completed {
+  background: rgba(77, 255, 136, 0.2);
+  color: #4dff88;
+}
+
+.mission-status.claimed {
+  background: rgba(255, 204, 0, 0.3);
+  color: #ffcc00;
+}
+
+/* Progress Bar */
+.mission-progress {
+  margin: 12px 0;
+}
+
+.progress-bar-container {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-align: right;
+  font-weight: 600;
+}
+
+/* Mission Rewards */
+.mission-rewards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.reward-xp {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+  color: var(--bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.reward-coins {
+  background: linear-gradient(135deg, var(--gold), #f1c40f);
+  color: var(--bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.reward-unlock {
+  background: linear-gradient(135deg, var(--gold), #f1c40f);
+  color: var(--bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Mission Actions */
+.mission-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.btn-claim {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+  color: var(--bg);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-claim:hover {
+  box-shadow: 0 4px 20px rgba(0, 210, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-claim:active {
+  transform: translateY(0);
+}
+
+.btn-view {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-view:hover {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.claimed-badge {
+  background: linear-gradient(135deg, #4dff88, #45e07b);
+  color: var(--bg);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Tabs */
+.mission-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.mission-tab {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.mission-tab:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.mission-tab.active {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+  border-color: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 0 20px rgba(0, 210, 255, 0.3);
+}
+
+/* Mission Category */
+.missions-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.mission-category {
+  display: none;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mission-category.active {
+  display: flex;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mission Card */
+.mission-card {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  transition: all 0.2s ease;
+  animation: slideUp 0.3s ease;
+}
+
+.mission-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 20px rgba(0, 210, 255, 0.1);
+  transform: translateY(-2px);
+}
+
+.mission-card.completed {
+  border-color: rgba(77, 255, 136, 0.5);
+  background: rgba(77, 255, 136, 0.05);
+}
+
+.mission-card.claimed {
+  opacity: 0.7;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mission-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.mission-icon {
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.mission-title-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.mission-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text);
+  margin: 0 0 4px 0;
+}
+
+.mission-desc {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin: 0;
+  line-height: 1.4;
+}
+
+.mission-status {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.mission-status.active {
+  background: rgba(255, 204, 0, 0.2);
+  color: #ffcc00;
+}
+
+.mission-status.completed {
+  background: rgba(77, 255, 136, 0.2);
+  color: #4dff88;
+}
+
+.mission-status.claimed {
+  background: rgba(255, 204, 0, 0.3);
+  color: #ffcc00;
+}
+
+/* Progress Bar */
+.progress-bar-container {
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-align: right;
+  font-weight: 600;
+}
+
+/* Mission Rewards */
+.mission-rewards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.reward-xp {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+  color: var(--bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.reward-coins {
+  background: linear-gradient(135deg, var(--gold), #f1c40f);
+  color: var(--bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.reward-unlock {
+  background: linear-gradient(135deg, var(--gold), #f1c40f);
+  color: var(--bg);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Mission Actions */
+.mission-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.btn-claim {
+  background: linear-gradient(135deg, var(--accent), var(--accent-dim));
+  color: var(--bg);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-claim:hover {
+  box-shadow: 0 4px 20px rgba(0, 210, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.btn-claim:active {
+  transform: translateY(0);
+}
+
+.btn-view {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  color: var(--text);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-view:hover {
+  border-color: var(--accent);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.claimed-badge {
+  background: linear-gradient(135deg, #4dff88, #45e07b);
+  color: var(--bg);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}

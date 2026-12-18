@@ -1,0 +1,297 @@
+/* ============================================================================
+   EXTREME DRIVE 3D - BASE STYLES
+   Boot screen, overlays, layout resets
+   ============================================================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #0a0a0f;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  color: #ffffff;
+  touch-action: none;
+  overscroll-behavior: none;
+}
+
+/* Loading Screen */
+#loading-screen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.5s ease;
+}
+
+.loading-content {
+  text-align: center;
+}
+
+.logo {
+  font-size: 48px;
+  font-weight: 900;
+  letter-spacing: 8px;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+  text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+  animation: logoPulse 2s infinite alternate;
+}
+
+@keyframes logoPulse {
+  from { text-shadow: 0 0 30px rgba(255, 255, 255, 0.3); }
+  to { text-shadow: 0 0 60px rgba(100, 200, 255, 0.6); }
+}
+
+.loading-bar {
+  width: 400px;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.loading-progress {
+  height: 100%;
+  background: linear-gradient(90deg, #00d2ff, #3a7bd5);
+  width: 0%;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+  box-shadow: 0 0 20px rgba(0, 210, 255, 0.6);
+}
+
+.loading-text {
+  font-size: 14px;
+  color: #b0b0c0;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Screen Base */
+.screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, #1a1a2e 0%, #0a0a0f 100%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, visibility 0.4s ease;
+  pointer-events: auto;
+  z-index: 100;
+}
+
+.screen.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.menu-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(100, 200, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(155, 89, 182, 0.15) 0%, transparent 50%);
+  z-index: -1;
+}
+
+.menu-container {
+  text-align: center;
+  z-index: 1;
+  width: 100%;
+  max-width: 600px;
+  padding: 40px;
+}
+
+.game-title {
+  font-size: 56px;
+  font-weight: 900;
+  letter-spacing: 12px;
+  color: #ffffff;
+  text-transform: uppercase;
+  margin-bottom: 50px;
+  text-shadow: 0 0 40px rgba(0, 210, 255, 0.4);
+  animation: titleGlow 3s infinite alternate;
+}
+
+@keyframes titleGlow {
+  from { text-shadow: 0 0 40px rgba(0, 210, 255, 0.4); }
+  to { text-shadow: 0 0 80px rgba(0, 210, 255, 0.8), 0 0 120px rgba(155, 89, 182, 0.4); }
+}
+
+.menu-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.menu-btn {
+  width: 100%;
+  max-width: 300px;
+  padding: 18px 30px;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  outline: none;
+  margin: 0 auto;
+}
+
+.menu-btn:hover {
+  background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+  border-color: rgba(0, 210, 255, 0.6);
+  box-shadow: 0 0 30px rgba(0, 210, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.menu-btn:active {
+  transform: translateY(0);
+}
+
+.menu-btn.secondary {
+  background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+}
+
+.menu-btn.secondary:hover {
+  background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+  border-color: rgba(255, 255, 255, 0.4);
+  box-shadow: none;
+}
+
+.menu-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+  color: #7f8c8d;
+  letter-spacing: 1px;
+}
+
+/* HUD Base */
+#hud {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 150;
+  display: none;
+}
+
+#hud * {
+  pointer-events: auto;
+}
+
+/* Notifications */
+#notification-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+.notification {
+  background: var(--glass);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin-bottom: 10px;
+  max-width: 320px;
+  min-width: 200px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+  animation: slideIn 0.3s ease-out;
+  pointer-events: auto;
+}
+
+.notification.achievement {
+  border-left: 4px solid var(--gold);
+}
+
+.notification.levelup {
+  border-left: 4px solid var(--accent);
+}
+
+.notification.unlock {
+  border-left: 4px solid var(--gold);
+}
+
+.notification-header {
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.notification-title {
+  font-size: 14px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.notification-reward {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold);
+  margin-top: 4px;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Menu screen animation */
+.screen-enter {
+  animation: screenFadeIn 0.4s ease-out forwards;
+}
+
+@keyframes screenFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
